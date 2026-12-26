@@ -1,0 +1,7 @@
+// V8.9: contextual advice, safe fast-forward and visual summaries.
+const priorRender89=render;
+render=function(){priorRender89();const a=analysis8(),c=calendar(state.turn),fav=a.fav.map(i=>elFromOffset(state.dayStem.el,i));const available=BUILDINGS.filter(b=>state.levels[b.id]<5&&state.wealth>=b.cost+state.levels[b.id]*8&&a.fav.includes(b.elOffset));const candidate=available.sort((x,y)=>state.levels[x.id]-state.levels[y.id])[0];const upkeep=Math.ceil(BUILDINGS.reduce((n,b)=>n+state.levels[b.id]*(state.levels[b.id]+1)/2,0)*1.1);document.getElementById('forecast89').textContent=`${c.year}년 ${c.month}월 · 월 유지비 ${upkeep} 골드 · 보강 후보 ${fav.join('·')} · ${candidate?'건설 후보 '+candidate.name:'현재 건설 후보 없음'} (게임 지표)`;document.querySelectorAll('#buildings .bldg').forEach((el,i)=>{const b=BUILDINGS[i],lv=state.levels[b.id];const img=document.createElement('img');img.src=`assets/buildings/${b.id}-${Math.max(1,lv)}.svg`;img.alt='';img.loading='lazy';el.querySelector('.meta').prepend(img);});document.getElementById('quarter89').disabled=state.over;};
+document.getElementById('quarter89').onclick=()=>{for(let i=0;i<3&&!state.over;i++){endTurn();if(state.health<55)break;}};
+
+// Use normalized distribution rather than absolute counts for large kingdoms.
+calcBalanceScore=function(counts){const v=Object.values(counts),sum=v.reduce((a,b)=>a+b,0)||1;return Math.max(0,Math.round(100-100*v.reduce((a,b)=>a+Math.abs(b/sum-.2),0)/1.6));};

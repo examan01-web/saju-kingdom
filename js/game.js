@@ -28,7 +28,7 @@ function dayPillar(y,m,d){return mod(Math.floor(Date.UTC(y,m-1,d)/86400000)+17,6
 function solarLongitude(t){const D=t/86400000-10957.5;const g=(357.529+0.98560028*D)*Math.PI/180;return mod(280.459+0.98564736*D+1.915*Math.sin(g)+0.020*Math.sin(2*g),360);}
 function pillars(y,m,d,h,min){const t=Date.UTC(y,m-1,d,h-9,min);const lon=solarLongitude(t);const month= Math.floor(mod(lon-315,360)/30);const sy=m<=2 && lon>=270 && lon<315?y-1:y;const ys=mod(sy-4,10), yb=mod(sy-4,12);const dp=dayPillar(y,m,d);const hb=Math.floor((h+1)/2)%12;return [[ys,yb],[mod(ys*2+2+month,10),mod(month+2,12)],[dp%10,dp%12],[mod((dp%10)*2+hb,10),hb]];}
 function applyProfile(){const v=document.getElementById('birth').value, tm=document.getElementById('birthtime').value; if(!v||!tm)return;const [y,m,d]=v.split('-').map(Number),[h,mi]=tm.split(':').map(Number);if(y<1900||y>2099)return alert('1900~2099년을 입력하세요.');const ps=pillars(y,m,d,h,mi);const base=Object.fromEntries(ELEMENTS.map(e=>[e,0]));ps.forEach(([a,b])=>{base[STEMS[a].el]++;base[BE[b]]++;});profile={ps,base,year:Number(document.getElementById('playyear').value)||2027};sel.value=STEMS[ps[2][0]].sym;initGame(sel.value);}
-function profileView(){const el=document.getElementById('profileview');if(!profile){el.textContent='자유 모드: 일간만 선택하여 플레이합니다.';return;}const names=['년주','월주','일주','시주'];const day=state.dayStem.el;const support=profile.base[day]+profile.base[ELEMENTS[mod(ELEMENTS.indexOf(day)-1,5)]];el.innerHTML=profile.ps.map(([a,b],i)=>`<div class="stat"><small>${names[i]}</small><b style="display:block;font-size:23px">${STEMS[a].sym}${BRANCHES[b]}</b>${STEMS[a].el} / ${BE[b]}</div>`).join('')+`<div class="meta" style="grid-column:1/-1">원국 오행: ${ELEMENTS.map(e=>e+' '+profile.base[e]).join(' · ')} | 게임용 세력: ${support>=5?'신강형':support<=3?'신약형':'중간형'} | ${profile.year}년 1~12월 시나리오</div>`;}
+function profileView(){const el=document.getElementById('profileview');if(!profile){el.textContent='자유 모드: 일간만 선택하여 플레이합니다.';return;}const names=['년주','월주','일주','시주'];const day=state.dayStem.el;const support=profile.base[day]+profile.base[ELEMENTS[mod(ELEMENTS.indexOf(day)-1,5)]];el.innerHTML=profile.ps.map(([a,b],i)=>`<div class="stat"><small>${names[i]}</small><b style="display:block;font-size:23px">${STEMS[a].sym}${BRANCHES[b]}</b>${STEMS[a].el} / ${BE[b]}</div>`).join('')+`<div class="meta" style="grid-column:1/-1">원국 오행: ${ELEMENTS.map(e=>e+' '+profile.base[e]).join(' · ')} | 게임용 세력: ${support>=5?'신강형':support<=3?'신약형':'중간형'} | ${profile.year}년 시작 · ${MAX_TURNS/12}년 시나리오</div>`;}
 
 let state = null; let selected = "jaeseong";
 const positions={jaeseong:[20,49],gwanseong:[50,65],inseong:[81,45],bigeop:[79,86],siksang:[20,86]};
@@ -54,7 +54,7 @@ function makeLuck(turn) {
 
 function addLog(html) {
   const el = document.getElementById("log");
-  el.innerHTML = `<div>${html}</div>` + el.innerHTML;
+  el.insertAdjacentHTML("afterbegin", `<div>${html}</div>`); while(el.children.length>180) el.lastElementChild.remove();
 }
 
 function initGame(daySym = "경") {
@@ -99,6 +99,7 @@ function calcBalanceScore(counts) {
 function build(id) {
   if (state.over || state.buildLeft <= 0) return;
   const b = BUILDINGS.find(x => x.id === id);
+  if (!b) return;
   const cost = b.cost + state.levels[id] * 8;
   if (state.wealth < cost || state.levels[id]>=5) return;
   state.wealth -= cost;
@@ -113,7 +114,7 @@ function build(id) {
 function balanceAction() {
   if (state.over || state.wealth < 25 || state.buildLeft<=0) return;
   state.wealth -= 25;
-  state.health = Math.min(120, state.health + 12);
+  state.health = Math.min(130, state.health + 12);
   const counts = getElementCounts();
   const weakestEl = ELEMENTS.filter(e=>BUILDINGS.some(b=>elFromOffset(state.dayStem.el,b.elOffset)===e && state.levels[b.id]<5)).sort((a,b)=>counts[a]-counts[b])[0];
   const targetB = BUILDINGS.find(b => elFromOffset(state.dayStem.el, b.elOffset) === weakestEl && state.levels[b.id]<5);
@@ -248,7 +249,7 @@ document.getElementById("balanceBtn").onclick = balanceAction;
 document.getElementById("resetBtn").onclick = () => initGame(sel.value);
 
 
-function renderWorld(){const season=Math.floor(((state.turn-1)%12)/3);const names=['겨울·봄','봄·여름','여름·가을','가을·겨울'];document.getElementById('season').style.background=['#b7d8ff25','#b9ff6a15','#ffc24718','#c0dcff30'][season];document.querySelector('.maptitle').textContent='四柱國 · '+names[season]+' · '+((state.turn-1)%12+1)+'월';const total=Object.values(state.levels).reduce((a,b)=>a+b,0);const rank=total>=22?5:total>=15?4:total>=10?3:total>=5?2:1;document.getElementById('palace').innerHTML=`<b class="growth">왕궁 Lv.${rank} · ${['','마을','도시','왕국','제국','천하'][rank]}</b> · 시설 성장 ${total}/25`;document.getElementById('residents').innerHTML=Array.from({length:Math.min(12,3+total)},(_,i)=>`<span class="resident" style="left:${30+(i*13)%42}%;top:${35+(i*17)%48}%;animation-delay:-${i}s">${i%3===0?'🚶':'👤'}</span>`).join('');}
+function renderWorld(){const season=Math.floor(((state.turn-1)%12)/3);const names=['겨울·봄','봄·여름','여름·가을','가을·겨울'];document.getElementById('season').style.background=['#b7d8ff25','#b9ff6a15','#ffc24718','#c0dcff30'][season];document.querySelector('.maptitle').textContent='四柱國 · '+names[season]+' · '+((state.turn-1)%12+1)+'월';const total=Object.values(state.levels).reduce((a,b)=>a+b,0);const rank=Math.min(5,1+Math.floor(total/6));document.getElementById('palace').innerHTML=`<b class="growth">왕궁 Lv.${rank} · ${['','마을','도시','왕국','제국','천하'][rank]}</b> · 시설 성장 ${total}/50`;document.getElementById('residents').innerHTML=Array.from({length:Math.min(12,3+total)},(_,i)=>`<span class="resident" style="left:${30+(i*13)%42}%;top:${35+(i*17)%48}%;animation-delay:-${i}s">${i%3===0?'🚶':'👤'}</span>`).join('');}
 function saveGame(){try{localStorage.setItem('saju-kingdom-v3',JSON.stringify({state,profile,selected,log:document.getElementById('log').innerHTML}));document.getElementById('saveStatus').textContent='자동 저장 완료';}catch(e){document.getElementById('saveStatus').textContent='저장 불가';}}
 function restore(){try{const raw=localStorage.getItem('saju-kingdom-v3');if(!raw)return false;const v=JSON.parse(raw);if(!v.state||!v.state.levels||!v.state.dayStem)return false;state=v.state;profile=v.profile;selected=v.selected||'jaeseong';sel.value=state.dayStem.sym;document.getElementById('log').innerHTML=v.log||'';render();return true;}catch(e){return false;}}
 const HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];

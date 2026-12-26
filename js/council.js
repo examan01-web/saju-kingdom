@@ -1,5 +1,5 @@
 // V6: deterministic adviser, policies, territorial development.
-const policies6=[['relief','구휼령',20,'민심 +15',s=>s.health=Math.min(130,s.health+15)],['trade','교역 장려',15,'다음 월 생산 골드 +30',s=>s.wealth+=30],['exam','과거제',20,'명예 +18 · 기술 +2',s=>{s.fame+=18;s.tech+=2}],['defense','방비 강화',18,'민심 +8 · 인력 +5',s=>{s.health=Math.min(130,s.health+8);s.labor+=5}]];
+const policies6=[['relief','구휼령',20,'민심 +15',s=>s.health=Math.min(130,s.health+15)],['trade','교역 장려',15,'다음 월 생산 골드 +22',s=>s.wealth+=22],['exam','과거제',20,'명예 +18 · 기술 +2',s=>{s.fame+=18;s.tech+=2}],['defense','방비 강화',18,'민심 +8 · 인력 +5',s=>{s.health=Math.min(130,s.health+8);s.labor+=5}]];
 const lands6=[['농경지',60,8,0],['교역항',110,15,10],['학문도시',160,20,25],['변방성',220,30,40]];
 function councilState(){state.council??={land:0,policyTurn:0,landTurn:0,pending:null};return state.council;}
 function decree6(id){const c=councilState(),p=policies6.find(x=>x[0]===id);if(!p||state.over||c.policyTurn===state.turn||state.wealth<p[2])return;state.wealth-=p[2];c.policyTurn=state.turn;c.pending=id;addLog('[국정] '+p[1]+' 시행 예약');render();}

@@ -13,3 +13,15 @@ GitHub Pages main / root에 이 폴더의 내용 전체를 업로드하세요. a
 
 ## V8
 Original synthesized pentatonic BGM; approximate automatic luck-cycle start; 80-year mode and monthly history. No precise ephemeris or actual instrument recordings.
+
+
+## V8.1
+저장 백업/복원, 기존 저장 보존, 초기화 확인, 왕궁 레벨 일치, 지장간 단일 본기 가중치 수정. JS 문법 및 그래픽 경로 확인. 브라우저 실행은 환경 정책으로 차단되어 미검증.
+
+## V8.9 통합 개선판
+- 지도 중심 반응형 화면, 접이식 건국 설정, 시설 미리보기.
+- 3개월 진행 (민심 55 미만이면 중단), 유지비, 규모 정규화 균형 지표, 책사 후보 안내.
+- 기존 V8.1 저장 읽기, V8.9 별도 저장, 연대기 검증, 로그 길이 제한.
+- 배경음악 중복 실행 방지. 기존 SVG 및 합성 음악 유지.
+- 정밀 역법/용신 교차검증 및 신규 고품질 그래픽은 미완료. 브라우저 테스트는 관리자 정책으로 차단됨.
+- 배포: ZIP 내부 전체 파일을 저장소 루트에 업로드. 기존 저장 백업 권장.
