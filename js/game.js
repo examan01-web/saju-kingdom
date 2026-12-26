@@ -116,7 +116,7 @@ function balanceAction() {
   state.health = Math.min(120, state.health + 12);
   const counts = getElementCounts();
   const weakestEl = ELEMENTS.filter(e=>BUILDINGS.some(b=>elFromOffset(state.dayStem.el,b.elOffset)===e && state.levels[b.id]<5)).sort((a,b)=>counts[a]-counts[b])[0];
-  const targetB = BUILDINGS.find(b => elFromOffset(state.dayStem.el, b.elOffset) === weakestEl);
+  const targetB = BUILDINGS.find(b => elFromOffset(state.dayStem.el, b.elOffset) === weakestEl && state.levels[b.id]<5);
   if (targetB) {
     state.levels[targetB.id] += 1; state.buildLeft--;
     if(targetB.id === "bigeop") state.labor += 3;

@@ -10,3 +10,6 @@ GitHub Pages main / root에 이 폴더의 내용 전체를 업로드하세요. a
 - Map zoom, scroll, fullscreen (double-click to exit fallback), optional synthesized click chimes.
 - Existing V6 simulation and storage retained. No external dependencies. Background music and generated AI not included.
 - Upload contents to repository root, preserving folders. Existing map image remains unchanged.
+
+## V8
+Original synthesized pentatonic BGM; approximate automatic luck-cycle start; 80-year mode and monthly history. No precise ephemeris or actual instrument recordings.
