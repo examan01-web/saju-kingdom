@@ -4,3 +4,9 @@ GitHub Pages main / root에 이 폴더의 내용 전체를 업로드하세요. a
 
 ## V6.0 천하경영
 규칙 기반 책사, 월 1회 정책 예약, 순차 영토 편입 및 월별 세수·명예 보너스. 기존 V5 저장 키를 유지하며 V6 사본도 저장합니다. 지도 자체의 확장 및 생성형 AI는 미구현입니다. 기존 파일과 폴더를 저장소 루트에 덮어쓰세요.
+
+## V7.0
+- 10 facility types x 5 levels, 5 palace levels, original vector character and territory art.
+- Map zoom, scroll, fullscreen (double-click to exit fallback), optional synthesized click chimes.
+- Existing V6 simulation and storage retained. No external dependencies. Background music and generated AI not included.
+- Upload contents to repository root, preserving folders. Existing map image remains unchanged.
