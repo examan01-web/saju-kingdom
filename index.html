@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사주국 — 십성 문명·생존 시뮬레이션</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div class="app">
+<div class="panel"><b>V3.0 · 살아 움직이는 사주국</b><div class="row" style="margin:12px 0"><label>양력 생년월일 <input id="birth" type="date" value="2000-01-01" min="1900-01-01" max="2099-12-31"></label><label>출생시각 <input id="birthtime" type="time" value="12:00"></label><label>시나리오 연도 <input id="playyear" type="number" value="2027" min="1900" max="2099" style="width:90px"></label><button id="applyprofile">명식으로 건국</button></div><div id="profileview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><div class="meta">한국 표준시 UTC+9 고정, 양력 기준. 절기는 태양 황경 근사 계산, 자정 일주 교체 방식. 역사적 서머타임·진태양시·음력·대운·지장간 미반영. 세력과 균형은 게임용 지표입니다.</div></div>
+  <div class="panel top">
+    <div>
+      <div style="font-size:18px;font-weight:800;">☯ 사주국(四柱國) — 십성 문명·생존 시뮬레이션</div>
+      <div class="meta">운명을 경영하라 · 12턴 종료 시 <strong>부 ≥ 120, 명예 ≥ 100, 건강 ≥ 100</strong> 달성 목표 · 편중 시 흉살 발생</div>
+    </div>
+    <div class="row">
+      <label class="meta">일간
+        <select id="dayStemSelect"></select>
+      </label>
+      <button id="endTurnBtn">다음 턴 진행</button>
+      <button id="balanceBtn" class="warn">조후·억부 정화 (골드 25)</button>
+      <button id="resetBtn" class="sec">새 게임</button><span id="saveStatus" class="meta"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grid-3" style="margin-bottom:10px;">
+      <div class="stat">
+        <div class="k">부(골드 목표 120)</div>
+        <div class="v" id="wealthVal">0</div>
+        <div class="bar"><i id="wealthBar"></i></div>
+      </div>
+      <div class="stat">
+        <div class="k">명예(목표 100)</div>
+        <div class="v" id="fameVal">0</div>
+        <div class="bar"><i id="fameBar"></i></div>
+      </div>
+      <div class="stat">
+        <div class="k">건강·민심(목표 100)</div>
+        <div class="v" id="healthVal">0</div>
+        <div class="bar"><i id="healthBar"></i></div>
+      </div>
+    </div>
+    <div class="row meta" style="justify-content:space-between;">
+      <div><strong>턴:</strong> <span id="turnTxt">1 / 12</span> · <strong>건설 가능:</strong> <span id="buildLeft">2</span>회 · <strong>인력:</strong> <span id="laborTxt">0</span> · <strong>기술:</strong> <span id="techTxt">0</span></div>
+      <div><strong>균형도(조후·억부):</strong> <span id="balanceTxt">100%</span></div>
+    </div>
+  </div>
+
+  <div class="panel"><div class="map" style="background-image:url(assets/kingdom.webp)"><div class="maptitle">四柱國 · 왕국 지도</div><div id="season"></div><div id="residents" aria-hidden="true"></div><div id="mapspots"></div></div><div class="mapnote">지도에서 시설을 선택하면 건설 정보를 확인할 수 있습니다. 지도는 경금 일간을 기준으로 그려진 배경이며, 실제 오행은 선택한 일간에 따라 변경됩니다.</div><div id="palace" class="guide"></div><div id="district" class="guide" style="margin-top:10px"></div></div><div class="main-grid">
+    <div class="panel">
+      <div style="font-weight:700;margin-bottom:8px;">십성(十星) 건물 건설</div>
+      <div id="buildings" class="grid-5"></div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-weight:700;">운세 예고 및 오행 분포</div>
+      <div class="forecast">
+        <div class="f-card">
+          <div class="meta">이번 턴 (월별 운세)</div>
+          <div id="curLuck" style="font-weight:700;margin-top:4px;"></div>
+        </div>
+        <div class="f-card">
+          <div class="meta">다음 턴 예고 (선제 대응)</div>
+          <div id="nextLuck" style="font-weight:700;margin-top:4px;color:#fde047;"></div>
+        </div>
+      </div>
+      <div id="elBars" class="el-bars"></div>
+      <div id="log" class="log"></div>
+    </div>
+  </div>
+<div class="panel guide"><b>게임 안내</b><div class="meta">일간을 선택하고 매 턴 최대 2회 건설하세요. 다음 운세를 참고해 오행 편중을 줄이고 12턴 동안 국가를 성장시키세요. 운세와 균형도는 게임용 단순화 규칙이며 실제 사주 감정이나 역법 계산이 아닙니다.</div></div></div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
