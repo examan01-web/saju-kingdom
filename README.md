@@ -25,3 +25,6 @@ Original synthesized pentatonic BGM; approximate automatic luck-cycle start; 80-
 - 배경음악 중복 실행 방지. 기존 SVG 및 합성 음악 유지.
 - 정밀 역법/용신 교차검증 및 신규 고품질 그래픽은 미완료. 브라우저 테스트는 관리자 정책으로 차단됨.
 - 배포: ZIP 내부 전체 파일을 저장소 루트에 업로드. 기존 저장 백업 권장.
+
+## Design Edition
+Full viewport map, fixed HUD and command bar, contextual drawers, collapsible panels. Existing simulation retained.
