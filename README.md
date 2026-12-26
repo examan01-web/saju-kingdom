@@ -1,7 +1,3 @@
-# 사주국 V3.0
-
-GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
-
-게임용 근사 명식 및 오행 규칙. 개인 정보는 서버로 전송하지 않으며 게임 상태는 브라우저 localStorage에 저장합니다. 첨부 지도는 사용자가 제공한 이미지입니다. 공개 배포 전 이미지 사용 권한을 확인하세요.
-
-V4.0: SVG facility growth, seasonal particles, hidden stems and ten gods, synergy bonuses. Existing V3 local save retained.
+# 사주국 V5.0 운명의 시대
+GitHub Pages main / root에 이 폴더의 내용 전체를 업로드하세요. assets/kingdom.webp, css/game.css, js/game.js, js/era.js, js/start.js 필요.
+10개 시설, 1년/10년 모드, 입력형 대운, 월운/세운 관계 이벤트, V3/V4 저장 이전. 대운 시작 나이와 순역은 사용자 입력이며 역법 및 용신은 근사 게임 규칙입니다. 합충형파해는 중복 관계 중 하나만 표시합니다. 기존 지도는 5개 권역 배경이며 새 시설은 SVG로 표시합니다. 개인 정보는 로컬 저장만 합니다. 지도 공개 사용 권한은 운영자가 확인해야 합니다.

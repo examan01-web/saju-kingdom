@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>사주국 — 십성 문명·생존 시뮬레이션</title>
-  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/game.css?v=5">
 </head>
 <body>
 <div class="app">
-<div class="panel"><b>V4.0 · 오행의 왕국</b><div class="row" style="margin:12px 0"><label>양력 생년월일 <input id="birth" type="date" value="2000-01-01" min="1900-01-01" max="2099-12-31"></label><label>출생시각 <input id="birthtime" type="time" value="12:00"></label><label>시나리오 연도 <input id="playyear" type="number" value="2027" min="1900" max="2099" style="width:90px"></label><button id="applyprofile">명식으로 건국</button></div><div id="profileview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><div class="meta">한국 표준시 UTC+9 고정, 양력 기준. 절기는 태양 황경 근사 계산, 자정 일주 교체 방식. 역사적 서머타임·진태양시·음력·대운·지장간 미반영. 세력과 균형은 게임용 지표입니다.</div></div>
+<div class="panel"><b>V5.0 · 운명의 시대</b><div class="row" style="margin:12px 0"><label>양력 생년월일 <input id="birth" type="date" value="2000-01-01" min="1900-01-01" max="2099-12-31"></label><label>출생시각 <input id="birthtime" type="time" value="12:00"></label><label>시나리오 연도 <input id="playyear" type="number" value="2027" min="1900" max="2099" style="width:90px"></label><label>기간 <select id="duration"><option value="12">1년</option><option value="120">10년</option></select></label><label>대운 순역 <select id="direction"><option value="1">순행</option><option value="-1">역행</option></select></label><label>첫 대운 나이 <input id="startage" type="number" min="1" max="10" value="6" style="width:55px"></label><button id="applyprofile">명식으로 건국</button></div><div id="era" class="guide"></div><div id="profileview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><div class="meta">한국 표준시 UTC+9 고정, 양력 기준. 절기는 태양 황경 근사 계산, 자정 일주 교체 방식. 역사적 서머타임·진태양시·음력·정밀 대운 미반영. 세력과 균형은 게임용 지표입니다.</div></div>
   <div class="panel top">
     <div>
       <div style="font-size:18px;font-weight:800;">☯ 사주국(四柱國) — 십성 문명·생존 시뮬레이션</div>
-      <div class="meta">운명을 경영하라 · 12턴 종료 시 <strong>부 ≥ 120, 명예 ≥ 100, 건강 ≥ 100</strong> 달성 목표 · 편중 시 흉살 발생</div>
+      <div class="meta">운명을 경영하라 · 시나리오 종료 시 <strong>부 ≥ 120, 명예 ≥ 100, 건강 ≥ 100</strong> 달성 목표 · 편중 시 흉살 발생</div>
     </div>
     <div class="row">
       <label class="meta">일간
@@ -69,8 +69,8 @@
       <div id="log" class="log"></div>
     </div>
   </div>
-<div class="panel guide"><b>게임 안내</b><div class="meta">일간을 선택하고 매 턴 최대 2회 건설하세요. 다음 운세를 참고해 오행 편중을 줄이고 12턴 동안 국가를 성장시키세요. 운세와 균형도는 게임용 단순화 규칙이며 실제 사주 감정이나 역법 계산이 아닙니다.</div></div></div>
+<div class="panel guide"><b>게임 안내</b><div class="meta">일간을 선택하고 매 턴 최대 2회 건설하세요. 다음 운세를 참고해 오행 편중을 줄이고 선택한 기간 동안 국가를 성장시키세요. 운세와 균형도는 게임용 단순화 규칙이며 실제 사주 감정이나 역법 계산이 아닙니다.</div></div></div>
 
-<script src="js/game.js"></script>
+<script src="js/game.js?v=5"></script><script src="js/era.js?v=5"></script><script src="js/start.js?v=5"></script>
 </body>
 </html>
