@@ -31,3 +31,6 @@ Full viewport map, fixed HUD and command bar, contextual drawers, collapsible pa
 
 ## Realistic art edition
 New illustrated map, portrait crops, facility previews and moving figure crops. Existing simulation retained. Map buildings are fixed artwork; live level badges show growth.
+
+## Graphics themes
+Settings: choose realistic or Kim Hong-do inspired genre painting. Preference is stored separately from game saves. Moving characters in the painting theme reuse existing SVG sprites.
