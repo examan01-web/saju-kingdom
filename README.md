@@ -28,3 +28,6 @@ Original synthesized pentatonic BGM; approximate automatic luck-cycle start; 80-
 
 ## Design Edition
 Full viewport map, fixed HUD and command bar, contextual drawers, collapsible panels. Existing simulation retained.
+
+## Realistic art edition
+New illustrated map, portrait crops, facility previews and moving figure crops. Existing simulation retained. Map buildings are fixed artwork; live level badges show growth.
