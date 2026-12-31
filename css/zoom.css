@@ -1,0 +1,4 @@
+.worldpanel #worldViewport{touch-action:none;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+#worldViewport .map{min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:auto;flex:none;box-sizing:border-box}
+#zoomLevel{display:inline-flex;align-items:center;justify-content:center;min-width:48px;color:#f5d38a;font-weight:bold;font-variant-numeric:tabular-nums}
+#zoomIn,#zoomOut{min-width:36px;font-size:18px!important}#zoomIn:disabled,#zoomOut:disabled{opacity:.45}
